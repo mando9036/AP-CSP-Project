@@ -8,3 +8,7 @@ app.stepCounter = 0
 
 Rect(0, 0, 400, 160, fill=gradient('deepSkyBlue', 'lightCyan', start='top'))
 Circle(340, 50, 25, fill='gold', opacity=90)
+
+BeachLine = Polygon(0, 140, 400, 120, 400, 180, 0, 200, fill='wheat')
+
+oceanWater = Rect(0, 160, 400, 240, fill=gradient('teal', 'darkBlue', start='top'), opacity=85)
