@@ -21,3 +21,10 @@ menuSubtitle = Label("Combat Marine Pollution", 200, 170, size=16, fill='lightBl
 startButton = Rect(120, 230, 160, 45, fill='seaGreen', border='white', borderWidth=2, roundness=10)
 startButtonLabel = Label("START GAME", 200, 252, fill='white', bold=True, size=16)
 menuGroup.add(menuBackground, menuTitle, menuSubtitle, startButton, startButtonLabel)
+
+hudGroup = Group()
+hudBackground = Rect(10, 10, 380, 40, fill='white', opacity=70, roundness=5)
+scoreDisplay = Label('Trash Cleaned: 0', 90, 30, size=15, fill='black', bold=True)
+healthDisplay = Label('Ocean Health: 100%', 290, 30, size=15, fill='green', bold=True)
+hudGroup.add(hudBackground, scoreDisplay, healthDisplay)
+hudGroup.visible = False
