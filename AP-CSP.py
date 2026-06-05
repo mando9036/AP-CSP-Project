@@ -36,7 +36,6 @@ gameOverSub = Label('The ecosystem has collapsed.', 200, -10, size=18, fill='whi
 restartPrompt = Label('Press "R" to Replay', 200, 450, size=15, fill='lightGray')
 
 def createPlasticBottle(x):
-    # Composite model building a stylized plastic water bottle
     body = Rect(-8, -10, 16, 26, fill='lightSkyBlue', opacity=65, border='white', borderWidth=1)
     neck = Rect(-4, -16, 8, 6, fill='lightSkyBlue', opacity=65)
     cap = Rect(-5, -19, 10, 3, fill='crimson')
@@ -46,3 +45,15 @@ def createPlasticBottle(x):
     bottle.centerX = x
     bottle.centerY = -25
     return bottle
+
+def createAluminumCan(x):
+    # Composite model building a crinkled soda can
+    body = Rect(-10, -14, 20, 28, fill='silver', border='darkGray', borderWidth=1, roundness=2)
+    topRim = Oval(0, -14, 20, 4, fill='gray')
+    botRim = Oval(0, 14, 20, 4, fill='gray')
+    logo = Circle(0, 0, 7, fill='red', opacity=90)
+    
+    can = Group(body, topRim, botRim, logo)
+    can.centerX = x
+    can.centerY = -25
+    return can
