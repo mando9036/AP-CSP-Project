@@ -34,3 +34,15 @@ blackoutOverlay = Rect(0, 0, 400, 400, fill='black', opacity=0)
 gameOverTitle = Label('GAME OVER', 200, -50, size=45, fill='crimson', bold=True, font='sans-serif')
 gameOverSub = Label('The ecosystem has collapsed.', 200, -10, size=18, fill='white', italic=True)
 restartPrompt = Label('Press "R" to Replay', 200, 450, size=15, fill='lightGray')
+
+def createPlasticBottle(x):
+    # Composite model building a stylized plastic water bottle
+    body = Rect(-8, -10, 16, 26, fill='lightSkyBlue', opacity=65, border='white', borderWidth=1)
+    neck = Rect(-4, -16, 8, 6, fill='lightSkyBlue', opacity=65)
+    cap = Rect(-5, -19, 10, 3, fill='crimson')
+    label = Rect(-8, -2, 16, 8, fill='dodgerBlue', opacity=80)
+    
+    bottle = Group(body, neck, cap, label)
+    bottle.centerX = x
+    bottle.centerY = -25
+    return bottle
