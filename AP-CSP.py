@@ -136,3 +136,20 @@ def onStep():
             
         if blackoutOverlay.opacity > 50 and restartPrompt.centerY > 240:
             restartPrompt.centerY -= 5
+
+def onMousePress(mouseX, mouseY):
+    if app.state == 'menu':
+        if startButton.hits(mouseX, mouseY):
+            app.state = 'playing'
+            menuGroup.visible = False
+            hudGroup.visible = True
+            
+    elif app.state == 'playing':
+        for i in range(len(app.trashItems)-1, -1, -1):
+            trash = app.trashItems[i]
+            if trash.hits(mouseX, mouseY):
+                app.score += 1 
+                trash.visible = False
+                app.trashItems.pop(i) 
+                updateDashboard()
+                break
