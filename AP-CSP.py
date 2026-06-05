@@ -66,3 +66,23 @@ def createPlasticBag(x, y):
     bag.centerX = x
     bag.centerY = y
     return bag
+
+def spawnTrash():
+    if app.state == 'playing':
+        xPos = randrange(30, 370)
+        yPos = randrange(-150, -30) # Spawns at a random height above the canvas
+        trashType = randrange(1, 4) 
+        
+        if trashType == 1:
+            trash = createPlasticBottle(xPos, yPos)
+        elif trashType == 2:
+            trash = createAluminumCan(xPos, yPos)
+        else:
+            trash = createPlasticBag(xPos, yPos)
+            
+        trash.speedY = randrange(3, 6)
+        trash.swayWidth = randrange(10, 25)
+        trash.swaySpeed = randrange(2, 6) / 100
+        trash.startX = xPos
+        
+        app.trashItems.append(trash)
