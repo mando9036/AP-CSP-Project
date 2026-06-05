@@ -104,3 +104,35 @@ def updateDashboard():
         healthDisplay.fill = 'orange'
     else:
         healthDisplay.fill = 'red'
+
+def onStep():
+    app.stepCounter += 1
+
+    if app.state == 'playing':
+        if randrange(1, 100) < 7: 
+            spawnTrash()
+
+        for i in range(len(app.trashItems)-1, -1, -1):
+            trash = app.trashItems[i]
+            
+            trash.centerY += trash.speedY
+            trash.centerX = trash.startX + (math.sin(app.stepCounter * trash.swaySpeed) * trash.swayWidth)
+            trash.rotateAngle += 3 
+
+            if trash.top > 400:
+                adjustHealth(-10) 
+                trash.visible = False
+                app.trashItems.pop(i)
+
+    elif app.state == 'gameover':
+        if pollutionOverlay.opacity < 100:
+            pollutionOverlay.opacity += 2
+        elif blackoutOverlay.opacity < 85:
+            blackoutOverlay.opacity += 2
+            
+        if gameOverTitle.centerY < 170:
+            gameOverTitle.centerY += 4
+            gameOverSub.centerY += 4
+            
+        if blackoutOverlay.opacity > 50 and restartPrompt.centerY > 240:
+            restartPrompt.centerY -= 5
