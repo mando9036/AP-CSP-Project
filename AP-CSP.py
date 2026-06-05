@@ -35,25 +35,34 @@ gameOverTitle = Label('GAME OVER', 200, -50, size=45, fill='crimson', bold=True,
 gameOverSub = Label('The ecosystem has collapsed.', 200, -10, size=18, fill='white', italic=True)
 restartPrompt = Label('Press "R" to Replay', 200, 450, size=15, fill='lightGray')
 
-def createPlasticBottle(x):
-    body = Rect(-8, -10, 16, 26, fill='lightSkyBlue', opacity=65, border='white', borderWidth=1)
-    neck = Rect(-4, -16, 8, 6, fill='lightSkyBlue', opacity=65)
-    cap = Rect(-5, -19, 10, 3, fill='crimson')
-    label = Rect(-8, -2, 16, 8, fill='dodgerBlue', opacity=80)
+def createPlasticBottle(x, y):
+    body = Rect(x-8, y-10, 16, 26, fill='lightSkyBlue', opacity=65, border='white', borderWidth=1)
+    neck = Rect(x-4, y-16, 8, 6, fill='lightSkyBlue', opacity=65)
+    cap = Rect(x-5, y-19, 10, 3, fill='crimson')
+    label = Rect(x-8, y-2, 16, 8, fill='dodgerBlue', opacity=80)
     
     bottle = Group(body, neck, cap, label)
     bottle.centerX = x
-    bottle.centerY = -25
+    bottle.centerY = y
     return bottle
 
-def createAluminumCan(x):
-    # Composite model building a crinkled soda can
-    body = Rect(-10, -14, 20, 28, fill='silver', border='darkGray', borderWidth=1, roundness=2)
-    topRim = Oval(0, -14, 20, 4, fill='gray')
-    botRim = Oval(0, 14, 20, 4, fill='gray')
-    logo = Circle(0, 0, 7, fill='red', opacity=90)
-    
+def createAluminumCan(x, y):
+    body = Rect(x-10, y-14, 20, 28, fill='silver', border='darkGray', borderWidth=1, roundness=2)
+    topRim = Oval(x, y-14, 20, 4, fill='gray')
+    botRim = Oval(x, y+14, 20, 4, fill='gray')
+    logo = Circle(x, y, 7, fill='red', opacity=90)
+        
     can = Group(body, topRim, botRim, logo)
     can.centerX = x
-    can.centerY = -25
+    can.centerY = y
     return can
+
+def createPlasticBag(x, y):
+    bagBody = Polygon(x-14, y-10, x+14, y-10, x+18, y+12, x+8, y+22, x-8, y+22, x-18, y+12, fill='white', opacity=50, border='lightGray')
+    leftHandle = Oval(x-8, y-12, 6, 12, fill=None, border='white', borderWidth=2)
+    rightHandle = Oval(x+8, y-12, 6, 12, fill=None, border='white', borderWidth=2)
+    
+    bag = Group(bagBody, leftHandle, rightHandle)
+    bag.centerX = x
+    bag.centerY = y
+    return bag
