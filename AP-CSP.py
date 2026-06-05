@@ -17,3 +17,7 @@ menuGroup = Group()
 menuBackground = Rect(0, 0, 400, 400, fill='black', opacity=40)
 menuTitle = Label("OCEAN RESCUE", 200, 130, size=34, fill='white', bold=True, font='monospace')
 menuSubtitle = Label("Combat Marine Pollution", 200, 170, size=16, fill='lightBlue', italic=True)
+
+startButton = Rect(120, 230, 160, 45, fill='seaGreen', border='white', borderWidth=2, roundness=10)
+startButtonLabel = Label("START GAME", 200, 252, fill='white', bold=True, size=16)
+menuGroup.add(menuBackground, menuTitle, menuSubtitle, startButton, startButtonLabel)
