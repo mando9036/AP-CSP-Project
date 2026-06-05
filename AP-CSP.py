@@ -86,3 +86,21 @@ def spawnTrash():
         trash.startX = xPos
         
         app.trashItems.append(trash)
+
+def adjustHealth(amount):
+    app.oceanHealth += amount
+    if app.oceanHealth <= 0 and app.state == 'playing':
+        app.oceanHealth = 0
+        app.state = 'gameover'
+    updateDashboard()
+
+def updateDashboard():
+    scoreDisplay.value = 'Trash Cleaned: ' + str(app.score)
+    healthDisplay.value = 'Ocean Health: ' + str(app.oceanHealth) + '%'
+    
+    if app.oceanHealth > 50:
+        healthDisplay.fill = 'green'
+    elif app.oceanHealth > 20:
+        healthDisplay.fill = 'orange'
+    else:
+        healthDisplay.fill = 'red'
