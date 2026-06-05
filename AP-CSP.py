@@ -12,3 +12,8 @@ Circle(340, 50, 25, fill='gold', opacity=90)
 BeachLine = Polygon(0, 140, 400, 120, 400, 180, 0, 200, fill='wheat')
 
 oceanWater = Rect(0, 160, 400, 240, fill=gradient('teal', 'darkBlue', start='top'), opacity=85)
+
+menuGroup = Group()
+menuBackground = Rect(0, 0, 400, 400, fill='black', opacity=40)
+menuTitle = Label("OCEAN RESCUE", 200, 130, size=34, fill='white', bold=True, font='monospace')
+menuSubtitle = Label("Combat Marine Pollution", 200, 170, size=16, fill='lightBlue', italic=True)
