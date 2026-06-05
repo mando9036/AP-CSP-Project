@@ -28,3 +28,9 @@ scoreDisplay = Label('Trash Cleaned: 0', 90, 30, size=15, fill='black', bold=Tru
 healthDisplay = Label('Ocean Health: 100%', 290, 30, size=15, fill='green', bold=True)
 hudGroup.add(hudBackground, scoreDisplay, healthDisplay)
 hudGroup.visible = False
+
+pollutionOverlay = Rect(0, 0, 400, 400, fill='darkOliveGreen', opacity=0)
+blackoutOverlay = Rect(0, 0, 400, 400, fill='black', opacity=0)
+gameOverTitle = Label('GAME OVER', 200, -50, size=45, fill='crimson', bold=True, font='sans-serif')
+gameOverSub = Label('The ecosystem has collapsed.', 200, -10, size=18, fill='white', italic=True)
+restartPrompt = Label('Press "R" to Replay', 200, 450, size=15, fill='lightGray')
