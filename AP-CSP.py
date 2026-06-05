@@ -153,3 +153,21 @@ def onMousePress(mouseX, mouseY):
                 app.trashItems.pop(i) 
                 updateDashboard()
                 break
+
+def onKeyPress(key):
+    if app.state == 'gameover' and key == 'r':
+        for trash in app.trashItems:
+            trash.visible = False
+        app.trashItems.clear()
+        
+        app.state = 'playing'
+        app.score = 0
+        app.oceanHealth = 100
+        
+        pollutionOverlay.opacity = 0
+        blackoutOverlay.opacity = 0
+        gameOverTitle.centerY = -50
+        gameOverSub.centerY = -10
+        restartPrompt.centerY = 450
+        
+        updateDashboard()
